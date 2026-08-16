@@ -4,69 +4,78 @@ import "./App.css";
 
 function App() {
   const url = "https://jsonplaceholder.typicode.com/photos";
+  // data kai liye
 
-  // refetch ka option
-  const { data, loading, error, refetch } = useFetch(url);
+  const {data, loading, error, refetch} = useFetch(url);
+  // Ye destructuring hai
 
-  // Array for cards
   const colors = [
-    "#5DADE2", "#F4D03F", "#EC7063", "#58D68D", "#AF7AC5", "#F5B041",
-    "#48C9B0", "#E74C3C", "#3498DB", "#F39C12", "#2ECC71", "#9B59B6",
-    "#5DADE2", "#F4D03F", "#EC7063", "#58D68D", "#AF7AC5", "#F5B041",
-    "#48C9B0", "#E74C3C", "#3498DB", "#F39C12", "#2ECC71", "#9B59B6",
-    "#5DADE2", "#F4D03F", "#EC7063", "#58D68D", "#AF7AC5", "#F5B041",
-    "#48C9B0", "#E74C3C", "#3498DB", "#F39C12", "#2ECC71", "#9B59B6",
+    "#5DADE2",
+    "#F4D03F",
+    "#EC7063",
+    "#58D68D",
+    "#AF7AC5",
+    "#F5B041",
+    "#48C9B0",
+    "#E74C3C",
+    "#3498DB",
+    "#F39C12",
+    "#2ECC71",
+    "#9B59B6",
+    "#5DADE2",
+    "#F4D03F",
+    "#EC7063",
+    "#58D68D",
+    "#AF7AC5",
+    "#F5B041",
+    "#48C9B0",
+    "#E74C3C",
+    "#3498DB",
+    "#F39C12",
+    "#2ECC71",
+    "#9B59B6",
+    "#5DADE2",
+    "#F4D03F",
+    "#EC7063",
+    "#58D68D",
+    "#AF7AC5",
+    "#F5B041",
+    "#48C9B0",
+    "#E74C3C",
+    "#3498DB",
+    "#F39C12",
+    "#2ECC71",
+    "#9B59B6",
   ];
 
   // For Loading
   if (loading) {
-    return (
-      <h2 className="text-center text-2xl font-bold text-white mt-90">
-        Loading...
-      </h2>
-    );
+    return <h2 className="text-center text-2xl font-bold text-white mt-90">Loading...</h2>
   }
 
   // For Error handling with retry button
   if (error) {
-    return (
-      <div className="text-center mt-90">
-        <h2 className="text-2xl font-bold text-red-500 mb-4">
-          Error: {error}
-        </h2>
-        <button
-          onClick={refetch}
-          className="px-4 py-2 bg-blue-500 text-white rounded cursor-pointer hover:bg-blue-600 transition-all"
-        >
-          Try Again
-        </button>
-      </div>
-    );
+    return <h2 className="text-2xl font-bold text-red-500 mb-4">Error: {error.message}</h2>
   }
 
   return (
-    <div className="min-h-screen bg-black p-8">
-      // Header section with manual Refetch trigger button 
-      <div className="flex justify-between items-center max-w-6xl mx-auto mb-10">
-        <h1 className="text-4xl font-bold text-white">Photos</h1>
-        <button
-          onClick={refetch}
-          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg cursor-pointer transition-all"
-        >
-          Refetch Data
-        </button>
+    <div className="w-full bg-black">
+      <div className="sticky z-20 top-0 bg-black p-5 ">
+        <h1 className="relative text-white text-center text-4xl font-bold ">Photo</h1>
+        <button className="absolute top-5 right-20 text-xl bg-yellow-500 px-2 py-2 border-2 boreder-white rounded-full text-white" onClick={refetch}>Refetch</button>
       </div>
+      <div className="max-w-7xl grid grid-cols-4 gap-10 mx-auto py-5 ">
 
-      // Photo Cards Grid 
-      <div className="grid grid-cols-4 gap-8 max-w-6xl mx-auto">
-        {data &&
-          data.slice(0, 36).map((photo, index) => (
-            <Card
-              key={photo.id}
-              title={photo.title}
-              color={colors[index]}
-            />
-          ))}
+        {/* limited card kai liye data.slice use kiya kyuki api se joh data aara tha wo jyada data tha */}
+        {/* aur color bhi 2 baar aur repeat kardiya 36 = 36 */} 
+
+        {data.slice(0,36).map((photo, index) => (
+          <Card 
+          key={photo.id}
+          title={photo.title}
+          color={colors[index]}
+          />
+        ))}
       </div>
     </div>
   );
